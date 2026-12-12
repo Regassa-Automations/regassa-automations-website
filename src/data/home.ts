@@ -3,6 +3,8 @@
  * _handoff/content/mobile/home-mobile.md (phone strings, `...Mobile`, shown below 768 px).
  * Hero, problems, services, selected-work summaries, pricing and founder copy were revised for
  * OI-22/OI-23 (approved by Ayu 2026-11-24; see 08-homepage-clarity-and-landing-pages.md).
+ * Problems, Who I work with, Services (home lines) and pricing were cut back for brief 09
+ * (homepage visual lightening, agreed 2026-12-12).
  * Do not edit wording here without a change to the content files.
  */
 
@@ -61,8 +63,9 @@ export const selectedWork = {
     'freight-rate-sheet-generator': {
       // OI-18: sample PDF page 1 placement approved by Ayu, 2026-11-20.
       alt: 'First page of a generated rate sheet for a fictional customer, with validity dates and container prices.',
+      // Trimmed to two sentences 2026-12-12 (Ayu) so the Selected work cards balance.
       summary:
-        "When freight costs or available lanes change every couple of weeks, the team updates them once. Every customer's routes are rematched and repriced automatically, and branded, up-to-date price lists are generated with one click. A person approves any route the rules can't settle.",
+        "When freight costs change, the team updates them once and every customer's branded price list is regenerated with one click. A person approves any route the rules can't settle.",
       summaryMobile:
         "Freight costs are updated once, and every customer's branded price list is regenerated with one click.",
     },
@@ -87,135 +90,29 @@ export const selectedWork = {
 
 export interface Problem {
   title: string;
-  detail: string;
-  links: LinkItem[];
-  /** Phone link labels; null drops that link on phones. */
-  linksMobile: (string | null)[];
 }
 
+/** Brief 09 (homepage visual lightening, 2026-12-12): four headline-only cards, no per-item links. */
 export const problems = {
   eyebrow: 'Sound familiar?',
   h2: 'Does any of this sound like your office?',
-  intro:
-    'If so, there is probably a simpler way. Each of these processes works only because someone keeps it working by hand. Under each one is the kind of work that fixes it and, where there is one, a project that already did.',
+  intro: "If so, there's probably a simpler way.",
+  moreLink: { label: 'See what I build', href: '#services' },
   items: [
-    {
-      title: 'The same client details get typed into three different places.',
-      detail: 'And the copies drift apart until someone notices.',
-      links: [
-        { label: 'Systems that stay in sync', href: '#services' },
-        { label: 'Volunteer roster example', href: '/work/volunteer-rosters/' },
-      ],
-      linksMobile: ['Sync', 'Volunteer example'],
-    },
-    {
-      title: "Pricing or fee rules live in one person's spreadsheet.",
-      detail: 'Quotes wait when that person is out, and exceptions are handled from memory.',
-      links: [
-        { label: 'Tools that run your process', href: '#services' },
-        { label: 'Logistics example', href: '/work/freight-rate-sheet-generator/' },
-      ],
-      linksMobile: ['Process tools', 'Logistics example'],
-    },
-    {
-      title: 'Client documents (quotes, proposals, letters) are built by copy and paste.',
-      detail: 'Every version is a chance for a stale number to slip through.',
-      links: [
-        { label: 'Reports and documents that build themselves', href: '#services' },
-        { label: 'Price-list PDF example', href: '/work/freight-rate-sheet-generator/#sample' },
-        { label: 'Word reference example', href: '/work/quotes-library/' },
-      ],
-      linksMobile: ['Documents', 'Price-list example', null],
-    },
-    {
-      title: "The weekly report takes most of someone's day.",
-      detail: 'Someone exports, pastes and reformats the data, then writes the summary.',
-      links: [
-        { label: 'Reports and documents that build themselves', href: '#services' },
-        { label: 'GridBloom example', href: '/work/gridbloom/' },
-      ],
-      linksMobile: ['Reports', 'GridBloom example'],
-    },
-    {
-      title: 'Updates have to be copied into a separate file for every client.',
-      detail:
-        'The more clients you have, the more time it takes, and the easier it is to miss one.',
-      links: [
-        { label: 'Systems that stay in sync', href: '#services' },
-        { label: 'PR pipeline example', href: '/work/pr-pipeline-sync/' },
-      ],
-      linksMobile: ['Sync', 'PR pipeline example'],
-    },
-    {
-      title: 'Two systems disagree, and no one knows which is right.',
-      detail: 'Reconciling them is a recurring chore with no record of what changed.',
-      links: [
-        { label: 'Systems that stay in sync', href: '#services' },
-        { label: 'PR pipeline example', href: '/work/pr-pipeline-sync/' },
-      ],
-      linksMobile: ['Sync', 'PR pipeline example'],
-    },
-    {
-      title: "Deadlines and follow-ups live in someone's head or inbox.",
-      detail: 'Things slip when that person is busy, and no one else can see what is due.',
-      links: [{ label: 'Tools that run your process', href: '#services' }],
-      linksMobile: ['Process tools'],
-    },
+    { title: 'The same client details get typed into three different places.' },
+    { title: "Pricing or fee rules live in one person's spreadsheet." },
+    { title: 'Client documents (quotes, proposals, letters) are built by copy and paste.' },
+    { title: "The weekly report takes most of someone's day." },
   ] satisfies Problem[],
 };
 
-export interface Industry {
-  title: string;
-  /** Firm size, shown small above the title. */
-  size: string;
-  detail: string;
-  /** Recurring documents named under the "Where I'd start" label. */
-  documents: string[];
-  rule: 'navy' | 'electric' | 'accent';
-}
-
-/** Home "Who I work with" (#industries). Added 2026-12-12 for the accounting, insurance and law outreach; pending Ayu's review. */
+/**
+ * Home "Who I work with": one slim row (brief 09). Version B, because the /for/ industry
+ * landing pages (OI-24) are not live yet. Switch to the linked version A once they are.
+ */
 export const industries = {
   eyebrow: 'Who I work with',
-  h2: 'Small firms that run on recurring documents',
-  intro:
-    'I focus on accounting firms, independent insurance agencies and law firms with roughly 5 to 50 people. Each has documents that look much the same each cycle but are still built by hand. My past projects were in logistics, PR and nonprofit programs, and the pattern carries over.',
-  introMobile: 'Accounting firms, insurance agencies and law firms with roughly 5 to 50 people.',
-  documentsLabel: "Where I'd start",
-  proofLink: {
-    label: 'See the same pattern in a freight pricing project',
-    href: '/work/freight-rate-sheet-generator/',
-  },
-  proofLinkMobile: 'See a similar project',
-  items: [
-    {
-      title: 'Accounting, tax and bookkeeping firms',
-      size: 'About 5 to 50 staff',
-      detail:
-        "Each season brings the same letters, request lists and client packages, often rebuilt from last year's copy.",
-      documents: [
-        'Engagement letters and fee schedules',
-        'Client document request lists and monthly reports',
-      ],
-      rule: 'navy',
-    },
-    {
-      title: 'Independent insurance agencies',
-      size: 'Small and mid-sized agencies',
-      detail:
-        'Renewals come around every year, and the summary for each client is still pieced together from carrier quotes.',
-      documents: ['Renewal summaries and quote comparisons', 'Commission statement reconciliation'],
-      rule: 'electric',
-    },
-    {
-      title: 'Small and mid-sized law firms',
-      size: 'About 5 to 50 staff',
-      detail:
-        'Intake details get retyped into letters and forms, and client updates are written from scratch each time.',
-      documents: ['Engagement letters and intake forms', 'Matter status updates for clients'],
-      rule: 'accent',
-    },
-  ] satisfies Industry[],
+  text: 'I work with small firms that run on recurring documents: accounting and bookkeeping practices, independent insurance agencies and small law firms. My past projects were in logistics, PR and nonprofit programs, and the pattern carries over.',
 };
 
 export interface Service {
@@ -227,6 +124,9 @@ export interface Service {
   addresses: string[];
   related: LinkItem[];
   rule: 'navy' | 'electric' | 'accent';
+  /** Home navy band (brief 09): one line and one example link. The Services page keeps the fields above. */
+  homeLine: string;
+  homeExample: LinkItem;
 }
 
 export const services = {
@@ -234,6 +134,7 @@ export const services = {
   h2: 'Three kinds of work, built around how your team already operates',
   addressesLabel: 'Solves',
   relatedLabel: 'Examples:',
+  homeExampleLabel: 'Example:',
   moreLink: { label: 'Services, pricing and how a project runs', href: '/services/' },
   items: [
     {
@@ -250,6 +151,12 @@ export const services = {
       ],
       related: [{ label: 'Customer pricing system', href: '/work/freight-rate-sheet-generator/' }],
       rule: 'navy',
+      homeLine:
+        'Your pricing, intake or approval rules, turned into a tool the whole team can use, with unusual cases flagged for a person.',
+      homeExample: {
+        label: 'Customer pricing system',
+        href: '/work/freight-rate-sheet-generator/',
+      },
     },
     {
       title: 'Systems that stay in sync',
@@ -268,6 +175,9 @@ export const services = {
         { label: 'Volunteer rosters', href: '/work/volunteer-rosters/' },
       ],
       rule: 'electric',
+      homeLine:
+        'Your tools update each other, so information is entered once and every copy stays current.',
+      homeExample: { label: 'PR pipeline sync', href: '/work/pr-pipeline-sync/' },
     },
     {
       title: 'Reports and documents that build themselves',
@@ -286,6 +196,9 @@ export const services = {
         { label: 'GridBloom', href: '/work/gridbloom/' },
       ],
       rule: 'accent',
+      homeLine:
+        'Weekly reports and client documents built from your data, with a person reviewing anything AI drafts.',
+      homeExample: { label: 'GridBloom', href: '/work/gridbloom/' },
     },
   ] satisfies Service[],
 };
@@ -319,17 +232,16 @@ export const approach = {
       textMobile: 'You get detailed documentation and a live walkthrough with your team.',
     },
   ],
-  note: 'Scope, deliverables and any ongoing support are agreed in writing for each engagement before work begins.',
-  noteMobile: 'Scope and any ongoing support are agreed in writing for each engagement.',
 };
 
-/** OI-23, pricing Option A (transparent ranges), approved by Ayu 2026-11-24. */
+/**
+ * Home pricing strip (brief 09). The $5,000 to $15,000 range and the $750 discovery price now
+ * live only on the Services page (#pricing).
+ */
 export const pricing = {
-  h3: 'How pricing works',
-  link: { label: 'Discovery options, support plans and full pricing', href: '/services/#pricing' },
-  body: "Every project starts with a free 30-minute consultation. Small, clearly defined projects get a written fixed quote, typically $1,500 to $5,000. For larger or more complex workflows, we start with a paid discovery phase (from $750), and the full discovery fee is credited toward your build if you go ahead. Most multi-step automation projects fall between $5,000 and $15,000. You'll always know the price before work begins.",
-  bodyMobile:
-    "Every project starts with a free 30-minute consultation. Small projects get a written fixed quote, typically $1,500 to $5,000. Larger ones start with a paid discovery phase from $750, credited in full toward your build. You'll always know the price before work begins.",
+  label: 'How pricing works:',
+  text: 'a free consultation and a fixed, written quote before any work begins. Smaller projects typically run $1,500 to $5,000.',
+  link: { label: 'See full pricing', href: '/services/#pricing' },
 };
 
 export const reviews = {

@@ -1,60 +1,93 @@
 ---
-/** Home "Sound familiar?" (#problems), second on the page (OI-22). Phone: intro and detail lines dropped, short link labels. */
+/** Home "Sound familiar?" (#problems), second on the page. Light blue tint, four headline-only cards (brief 09). */
 import SectionHeading from '../ui/SectionHeading.astro';
 import ProblemItem from './ProblemItem.astro';
 import { problems } from '../../data/home';
 ---
 
-<section
-  id="problems"
-  class="section section--home section--paper section--ruled"
-  aria-labelledby="problems-h"
->
+<section id="problems" class="section section--home problems-band" aria-labelledby="problems-h">
   <div class="container problems">
     <div class="problems__intro">
       <SectionHeading id="problems-h" eyebrow={problems.eyebrow} focusTarget>
         {problems.h2}
       </SectionHeading>
-      <p class="problems__lead bp-desktop">{problems.intro}</p>
+      <p class="problems__lead">{problems.intro}</p>
+      <a class="problems__more problems__more--desktop bp-desktop" href={problems.moreLink.href}>
+        {problems.moreLink.label} <span aria-hidden="true">↓</span>
+      </a>
     </div>
     <ul class="problems__list" role="list">
       {problems.items.map((item) => (
         <ProblemItem {...item} />
       ))}
     </ul>
+    <a class="problems__more bp-mobile" href={problems.moreLink.href}>
+      {problems.moreLink.label} <span aria-hidden="true">↓</span>
+    </a>
   </div>
 </section>
 
 <style>
+  .problems-band {
+    padding-block: 80px;
+    background: var(--tint);
+  }
+
   .problems {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-12) 56px;
+    align-items: flex-start;
+    gap: var(--space-12);
   }
 
   .problems__intro {
     flex: 1 1 300px;
+    min-width: 0;
   }
 
   .problems__lead {
     margin-top: var(--space-4);
     font-size: 17px;
-    line-height: 26px;
-    color: var(--text-muted);
+    line-height: 28px;
+    color: var(--text-strong-muted);
+  }
+
+  /* Navy, not the default link blue: #4361ee is about 4.4:1 on the tint. */
+  .problems__more {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.28em;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .problems__more:hover {
+    color: var(--ink);
+  }
+
+  .problems__more--desktop {
+    margin-top: var(--space-2);
   }
 
   .problems__list {
     flex: 2 1 640px;
+    min-width: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
   }
 
   @media (max-width: 767px) {
+    .problems-band {
+      padding-block: 40px;
+    }
+
     .problems {
       flex-direction: column;
-      gap: var(--space-6);
+      align-items: stretch;
+      gap: var(--space-4);
     }
 
     .problems__intro,
@@ -62,8 +95,14 @@ import { problems } from '../../data/home';
       flex: none;
     }
 
+    .problems__lead {
+      font-size: 16px;
+      line-height: 26px;
+    }
+
     .problems__list {
       grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
     }
   }
 </style>

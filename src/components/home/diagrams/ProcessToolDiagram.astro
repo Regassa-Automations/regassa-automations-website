@@ -1,0 +1,100 @@
+---
+/** Home service card diagram: Tools that run your process (brief 09, Appendix A). `uid` keeps the marker id unique if rendered twice. */
+interface Props {
+  uid?: string;
+}
+const { uid = '' } = Astro.props;
+const markerId = `arT${uid}`;
+const markerUrl = `url(#${markerId})`;
+---
+
+<svg
+  role="img"
+  aria-label="Your rules are applied automatically, unusual cases are flagged for a person, and a finished document comes out"
+  viewBox="0 0 260 120"
+  class="svc-diagram"
+>
+  <defs>
+    <marker
+      id={markerId}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0 0L10 5L0 10z" fill="#FFFFFF" />
+    </marker>
+  </defs>
+  <rect
+    x="4"
+    y="22"
+    width="66"
+    height="60"
+    rx="8"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="1.5"
+  />
+  <g stroke="#98A8F4" stroke-width="2" stroke-linecap="round">
+    <line x1="16" y1="38" x2="58" y2="38" />
+    <line x1="16" y1="52" x2="50" y2="52" />
+    <line x1="16" y1="66" x2="54" y2="66" />
+  </g>
+  <line
+    x1="72"
+    y1="52"
+    x2="104"
+    y2="52"
+    stroke="#FFFFFF"
+    stroke-width="1.5"
+    marker-end={markerUrl}
+  />
+  <polygon points="128,32 148,52 128,72 108,52" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+  <path
+    d="M120 52l6 6 10-12"
+    fill="none"
+    stroke="#98A8F4"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <line
+    x1="150"
+    y1="52"
+    x2="186"
+    y2="52"
+    stroke="#FFFFFF"
+    stroke-width="1.5"
+    marker-end={markerUrl}
+  />
+  <path d="M190 22h40l16 16v52h-56z" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+  <path d="M230 22v16h16" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+  <g stroke="#98A8F4" stroke-width="2" stroke-linecap="round">
+    <line x1="200" y1="52" x2="234" y2="52" />
+    <line x1="200" y1="64" x2="226" y2="64" />
+    <line x1="200" y1="76" x2="232" y2="76" />
+  </g>
+  <line
+    x1="128"
+    y1="74"
+    x2="128"
+    y2="94"
+    stroke="#98A8F4"
+    stroke-width="1.5"
+    stroke-dasharray="3 3"
+  />
+  <circle cx="128" cy="104" r="8" fill="none" stroke="#98A8F4" stroke-width="1.5" />
+  <g font-size="11" fill="#C9D2F4">
+    <text x="37" y="100" text-anchor="middle">
+      Your rules
+    </text>
+    <text x="140" y="108">
+      Flagged
+    </text>
+    <text x="218" y="106" text-anchor="middle">
+      Document
+    </text>
+  </g>
+</svg>

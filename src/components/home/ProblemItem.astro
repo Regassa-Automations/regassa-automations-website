@@ -1,49 +1,30 @@
 ---
-/**
- * One problem: H3, detail line and related links separated by " · ".
- * `linksMobile` holds the phone labels; a null entry drops that link on phones.
- */
+/** One "Sound familiar?" card: hex bullet and headline only (brief 09). */
+import HexMarker from '../ui/HexMarker.astro';
 import type { Problem } from '../../data/home';
 
 type Props = Problem;
-const { title, detail, links, linksMobile } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <li class="problem">
+  <HexMarker class="problem__hex" />
   <h3 class="problem__title">{title}</h3>
-  <p class="problem__detail bp-desktop">{detail}</p>
-  <p class="problem__links">
-    {links.map((link, i) => {
-      const mobile = linksMobile[i];
-      const sep = i > 0 ? ' · ' : '';
-      return mobile === null ? (
-        <span class="bp-desktop">
-          {sep}
-          <a href={link.href}>{link.label}</a>
-        </span>
-      ) : (
-        <>
-          {sep}
-          <a href={link.href}>
-            {mobile !== undefined && mobile !== link.label ? (
-              <>
-                <span class="bp-desktop">{link.label}</span>
-                <span class="bp-mobile">{mobile}</span>
-              </>
-            ) : (
-              link.label
-            )}
-          </a>
-        </>
-      );
-    })}
-  </p>
 </li>
 
 <style>
   .problem {
-    padding-block: var(--space-6) 28px;
-    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--tint-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .problem :global(.problem__hex) {
+    margin-top: 8px;
   }
 
   .problem__title {
@@ -52,36 +33,19 @@ const { title, detail, links, linksMobile } = Astro.props;
     color: var(--ink);
   }
 
-  .problem__detail {
-    margin-top: var(--space-2);
-    font-size: 15px;
-    line-height: 24px;
-    color: var(--text-muted);
-  }
-
-  .problem__links {
-    margin-top: var(--space-2);
-    font-size: 14px;
-    line-height: 22px;
-    color: var(--text-muted);
-  }
-
   @media (max-width: 767px) {
     .problem {
-      padding-block: var(--space-4);
+      gap: var(--space-3);
+      padding: var(--space-4);
     }
 
-    .problem:last-child {
-      border-bottom: 1px solid var(--line);
+    .problem :global(.problem__hex) {
+      margin-top: 7px;
     }
 
     .problem__title {
-      font-size: 17px;
-      line-height: 24px;
-    }
-
-    .problem__links {
-      margin-top: var(--space-1);
+      font-size: 16px;
+      line-height: 23px;
     }
   }
 </style>

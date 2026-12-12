@@ -63,8 +63,9 @@ export const selectedWork = {
     'freight-rate-sheet-generator': {
       // OI-18: sample PDF page 1 placement approved by Ayu, 2026-11-20.
       alt: 'First page of a generated rate sheet for a fictional customer, with validity dates and container prices.',
+      // Trimmed to two sentences 2026-12-12 (Ayu) so the Selected work cards balance.
       summary:
-        "When freight costs or available lanes change every couple of weeks, the team updates them once. Every customer's routes are rematched and repriced automatically, and branded, up-to-date price lists are generated with one click. A person approves any route the rules can't settle.",
+        "When freight costs change, the team updates them once and every customer's branded price list is regenerated with one click. A person approves any route the rules can't settle.",
       summaryMobile:
         "Freight costs are updated once, and every customer's branded price list is regenerated with one click.",
     },

@@ -1,5 +1,5 @@
 ---
-/** Home service card diagram: Systems that stay in sync (brief 09, Appendix A). `uid` keeps the marker id unique if rendered twice. */
+/** Home service card diagram: Systems that stay in sync (brief 09, Appendix A; source box widened 2026-12-12 so "Entered once" has room). `uid` keeps the marker id unique if rendered twice. */
 interface Props {
   uid?: string;
 }
@@ -28,22 +28,22 @@ const markerUrl = `url(#${markerId})`;
     </marker>
   </defs>
   <rect
-    x="4"
+    x="2"
     y="38"
-    width="80"
+    width="90"
     height="44"
     rx="8"
     fill="none"
     stroke="#FFFFFF"
     stroke-width="1.5"
   />
-  <text x="44" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">
+  <text x="47" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">
     Entered once
   </text>
   <g stroke="#FFFFFF" stroke-width="1.5">
-    <line x1="86" y1="60" x2="160" y2="18" marker-end={markerUrl} />
-    <line x1="86" y1="60" x2="160" y2="60" marker-end={markerUrl} />
-    <line x1="86" y1="60" x2="160" y2="102" marker-end={markerUrl} />
+    <line x1="94" y1="60" x2="160" y2="18" marker-end={markerUrl} />
+    <line x1="94" y1="60" x2="160" y2="60" marker-end={markerUrl} />
+    <line x1="94" y1="60" x2="160" y2="102" marker-end={markerUrl} />
   </g>
   <g fill="none" stroke="#FFFFFF" stroke-width="1.5">
     <rect x="164" y="4" width="92" height="28" rx="6" />

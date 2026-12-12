@@ -27,6 +27,9 @@ const desktopStrings = [
   home.problems.intro,
   ...home.problems.items.flatMap((i) => [i.title, i.detail, ...i.links.map((l) => l.label)]),
   ...home.services.items.flatMap((s) => [s.tag, s.title, s.description, ...s.addresses]),
+  home.industries.h2,
+  home.industries.intro,
+  ...home.industries.items.flatMap((i) => [i.size, i.title, i.detail, ...i.documents]),
   'Examples: Quotes library, GridBloom',
   ...home.approach.steps.flatMap((s) => [s.title, s.text]),
   home.approach.note,
@@ -98,6 +101,7 @@ test.describe('Home copy, desktop', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     for (const id of [
       'problems',
+      'industries',
       'services',
       'work',
       'approach',
@@ -117,6 +121,7 @@ test.describe('Home copy, desktop', () => {
     const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id));
     expect(ids).toEqual([
       'problems',
+      'industries',
       'services',
       'work',
       'approach',
@@ -125,6 +130,19 @@ test.describe('Home copy, desktop', () => {
       'inquiry',
     ]);
     await expect(page.locator('#featured')).toHaveCount(0);
+  });
+
+  test('who I work with: three industry cards, accounting first, proof link to the freight case study', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const cards = page.locator('#industries .industry');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first().locator('h3')).toHaveText(home.industries.items[0].title);
+    await expect(page.locator('#industries a.industries__proof')).toHaveAttribute(
+      'href',
+      home.industries.proofLink.href,
+    );
   });
 
   test('selected work cards: three, one link each, GridBloom tagged independent', async ({

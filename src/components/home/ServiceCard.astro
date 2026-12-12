@@ -1,0 +1,121 @@
+---
+/**
+ * Home "What I build" card on the navy band (brief 09): diagram on top, H3, one line and one
+ * example link. The Services page keeps using ServiceColumn.
+ */
+import type { LinkItem } from '../../data/home';
+
+interface Props {
+  title: string;
+  line: string;
+  example: LinkItem;
+  exampleLabel: string;
+}
+const { title, line, example, exampleLabel } = Astro.props;
+---
+
+<li class="svc-card">
+  <div class="svc-card__diagram">
+    <slot name="diagram" />
+  </div>
+  <div class="svc-card__body">
+    <h3 class="svc-card__title">{title}</h3>
+    <p class="svc-card__line">{line}</p>
+    <p class="svc-card__example">
+      {exampleLabel} <a href={example.href}>{example.label}</a>
+    </p>
+  </div>
+</li>
+
+<style>
+  .svc-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--navy-card);
+    border: 1px solid var(--navy-card-border);
+    border-radius: 12px;
+  }
+
+  /* Aspect ratio reserves the diagram's space before the SVG paints (no layout shift). */
+  .svc-card__diagram {
+    aspect-ratio: 13 / 6;
+    padding: 20px var(--space-6);
+    border-bottom: 1px solid var(--navy-card-border);
+  }
+
+  .svc-card__diagram :global(.svc-diagram) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-body);
+  }
+
+  .svc-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+  }
+
+  .svc-card__title {
+    font-size: 22px;
+    line-height: 30px;
+    color: var(--on-navy);
+  }
+
+  .svc-card__line {
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--on-navy-body);
+  }
+
+  .svc-card__example {
+    margin-top: auto;
+    padding-top: var(--space-1);
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--on-navy-muted);
+  }
+
+  .svc-card__example a {
+    font-weight: 600;
+  }
+
+  @media (max-width: 767px) {
+    .svc-card {
+      border-radius: var(--radius-lg);
+    }
+
+    .svc-card__diagram {
+      padding: var(--space-4) 18px;
+    }
+
+    .svc-card__body {
+      gap: var(--space-2);
+      padding: 18px;
+    }
+
+    .svc-card__title {
+      font-size: 19px;
+      line-height: 26px;
+    }
+
+    .svc-card__line {
+      font-size: 15px;
+      line-height: 24px;
+    }
+
+    /* 44 px tap target without pushing the link off the "Example:" line. */
+    .svc-card__example a {
+      display: inline-block;
+      padding-block: 10px;
+      margin-block: -10px;
+    }
+
+    .svc-card__example {
+      padding-block: 10px 6px;
+    }
+  }
+</style>

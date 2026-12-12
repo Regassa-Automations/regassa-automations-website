@@ -31,6 +31,15 @@
   --navy-hover: #28469a;
   --navy-rule: #33508f;
   --navy-tint: #e8ecfb;
+  --navy-card: #2b4691; /* service cards on the Home navy band */
+  --navy-card-border: #4a60a0;
+  --on-navy-body: #e7e9f5;
+  --diagram-accent: #98a8f4; /* decorative strokes and fills only, never text */
+
+  /* Light blue tint (Home "Sound familiar?" and pricing strip) */
+  --tint: #eef2fd;
+  --tint-border: #d5ddf7;
+  --step-line: #c9d2f4;
   --on-electric: #ffffff;
 
   /* Footer (on ink) */

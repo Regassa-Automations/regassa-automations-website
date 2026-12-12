@@ -1,58 +1,114 @@
 ---
-/** Home "Services" (#services). Phone: short description and one related link per column. */
-import SectionHeading from '../ui/SectionHeading.astro';
-import ServiceColumn from './ServiceColumn.astro';
+/** Home "What I build" (#services): navy band with a diagram per card (brief 09). */
+import Eyebrow from '../ui/Eyebrow.astro';
+import ServiceCard from './ServiceCard.astro';
+import ProcessToolDiagram from './diagrams/ProcessToolDiagram.astro';
+import SyncDiagram from './diagrams/SyncDiagram.astro';
+import ReportDiagram from './diagrams/ReportDiagram.astro';
 import { services } from '../../data/home';
+
+const diagrams = [ProcessToolDiagram, SyncDiagram, ReportDiagram];
 ---
 
-<section id="services" class="section section--home" aria-labelledby="services-h">
+<section id="services" class="section section--home on-navy svc-band" aria-labelledby="services-h">
   <div class="container">
-    <SectionHeading id="services-h" eyebrow={services.eyebrow} focusTarget>
-      {services.h2}
-    </SectionHeading>
-    <ul class="services__grid" role="list">
-      {services.items.map((item) => (
-        <ServiceColumn
-          {...item}
-          addressesLabel={services.addressesLabel}
-          relatedLabel={services.relatedLabel}
-        />
-      ))}
+    <div class="svc-band__head">
+      <Eyebrow class="svc-band__eyebrow">{services.eyebrow}</Eyebrow>
+      <h2 id="services-h" class="svc-band__h2" tabindex="-1">
+        {services.h2}
+      </h2>
+    </div>
+    <ul class="svc-band__grid" role="list">
+      {services.items.map((item, i) => {
+        const Diagram = diagrams[i]!;
+        return (
+          <ServiceCard
+            title={item.title}
+            line={item.homeLine}
+            example={item.homeExample}
+            exampleLabel={services.homeExampleLabel}
+          >
+            <Diagram slot="diagram" />
+          </ServiceCard>
+        );
+      })}
     </ul>
-    <a class="arrow-link services__more" href={services.moreLink.href}>
+    <a class="svc-band__more" href={services.moreLink.href}>
       {services.moreLink.label} <span aria-hidden="true">→</span>
     </a>
   </div>
 </section>
 
 <style>
-  .services__grid {
+  .svc-band {
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+
+  .svc-band__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 760px;
+  }
+
+  /* Red eyebrows fail contrast on navy. */
+  .svc-band :global(.svc-band__eyebrow) {
+    color: var(--on-navy-muted);
+  }
+
+  .svc-band__h2 {
+    font-size: 34px;
+    line-height: 42px;
+    color: var(--on-navy);
+  }
+
+  .svc-band__grid {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
     margin-top: 40px;
   }
 
-  .services__more {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    margin-top: var(--space-8);
+  /* Links on navy: white, light blue on hover, white outer focus ring. */
+  .svc-band :global(a) {
+    color: var(--on-navy);
   }
 
-  @media (max-width: 1119px) {
-    .services__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .svc-band :global(a:hover) {
+    color: var(--on-navy-muted);
+  }
+
+  .svc-band :global(a:focus-visible) {
+    box-shadow:
+      0 0 0 2px var(--navy),
+      0 0 0 4px #ffffff;
+  }
+
+  /* Inline-block (not flex) so the arrow stays beside the last word when the label wraps. */
+  .svc-band__more {
+    display: inline-block;
+    padding-block: 10px;
+    line-height: 24px;
+    margin-top: var(--space-8);
+    font-weight: 600;
   }
 
   @media (max-width: 767px) {
-    .services__grid {
+    .svc-band__h2 {
+      font-size: 26px;
+      line-height: 33px;
+    }
+
+    .svc-band__grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
+      gap: var(--space-4);
       margin-top: var(--space-6);
+    }
+
+    .svc-band__more {
+      margin-top: var(--space-4);
     }
   }
 </style>

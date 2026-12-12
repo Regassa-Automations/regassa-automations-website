@@ -1,7 +1,9 @@
 ---
-/** Home "How a project runs" (#approach), with the pricing note (#pricing, OI-23). Phone: vertical list with short lines. */
+/**
+ * Home "How a project runs" (#approach): numbered hexagon step strip and a short pricing strip
+ * (#pricing), brief 09. Phone: vertical steps joined by a line, short step lines.
+ */
 import SectionHeading from '../ui/SectionHeading.astro';
-import Responsive from '../ui/Responsive.astro';
 import { approach, pricing } from '../../data/home';
 ---
 
@@ -10,13 +12,31 @@ import { approach, pricing } from '../../data/home';
     <SectionHeading id="approach-h" eyebrow={approach.eyebrow} focusTarget>
       {approach.h2}
     </SectionHeading>
-    <ol class="approach__steps">
+    <ol class="steps">
       {approach.steps.map((s) => (
-        <li class="astep">
-          <span class="astep__num mono">{s.num}</span>
-          <div class="astep__body">
-            <h3 class="astep__title">{s.title}</h3>
-            <p class="astep__text">
+        <li class="step">
+          <svg class="step__hex" aria-hidden="true" width="48" height="52" viewBox="0 0 48 52">
+            <polygon
+              points="24,2 45,14 45,38 24,50 3,38 3,14"
+              fill="#FFFFFF"
+              stroke="#4361EE"
+              stroke-width="2"
+            />
+            <text
+              x="24"
+              y="31"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="14"
+              font-weight="500"
+              fill="#1E3A8A"
+            >
+              {s.num}
+            </text>
+          </svg>
+          <div class="step__body">
+            <h3 class="step__title">{s.title}</h3>
+            <p class="step__text">
               <span class="bp-desktop">{s.text}</span>
               <span class="bp-mobile">{s.textMobile}</span>
             </p>
@@ -24,18 +44,11 @@ import { approach, pricing } from '../../data/home';
         </li>
       ))}
     </ol>
-    <p class="approach__note">
-      <span class="bp-desktop">{approach.note}</span>
-      <span class="bp-mobile">{approach.noteMobile}</span>
-    </p>
-    <div id="pricing" class="pricing">
-      <h3 id="pricing-h" class="pricing__h3" tabindex="-1">
-        {pricing.h3}
-      </h3>
-      <p class="pricing__body">
-        <Responsive text={pricing.body} textMobile={pricing.bodyMobile} />
+    <div id="pricing" class="pricing-strip">
+      <p class="pricing-strip__text">
+        <strong>{pricing.label}</strong> {pricing.text}
       </p>
-      <a class="arrow-link pricing__link" href={pricing.link.href}>
+      <a class="pricing-strip__link" href={pricing.link.href}>
         {pricing.link.label} <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -43,7 +56,7 @@ import { approach, pricing } from '../../data/home';
 </section>
 
 <style>
-  .approach__steps {
+  .steps {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -51,92 +64,128 @@ import { approach, pricing } from '../../data/home';
     margin-top: 40px;
   }
 
-  .astep {
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--rule-strong);
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .astep__num {
+  /* Connector from the right edge of each hexagon to just before the next one. */
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 64px;
+    right: -20px;
+    height: 2px;
+    background: var(--step-line);
+  }
+
+  .step__hex {
     display: block;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--electric);
+    flex: none;
   }
 
-  .astep__title {
-    margin-top: var(--space-3);
+  .step__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step__title {
+    margin-top: var(--space-1);
     font-size: 20px;
     line-height: 28px;
     color: var(--ink);
   }
 
-  .astep__text {
-    margin-top: var(--space-3);
+  .step__text {
     font-size: 15px;
     line-height: 24px;
   }
 
-  .approach__note {
-    max-width: 46em;
+  .pricing-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
     margin-top: 40px;
-    color: var(--text-muted);
+    padding: 18px var(--space-6);
+    background: var(--tint);
+    border: 1px solid var(--tint-border);
+    border-radius: var(--radius-lg);
   }
 
-  .pricing {
-    max-width: 52em;
-    margin-top: var(--space-8);
-    padding: var(--space-6) var(--space-8);
-    border-left: 3px solid var(--electric);
-    background: var(--surface-paper);
-    border-radius: var(--radius-md);
-  }
-
-  .pricing__h3 {
-    font-size: 20px;
-    line-height: 28px;
+  .pricing-strip__text {
+    font-size: 16px;
+    line-height: 26px;
     color: var(--ink);
   }
 
-  .pricing__link {
+  /* Navy, not the default link blue, for contrast on the tint. */
+  .pricing-strip__link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    column-gap: 0.28em;
     min-height: 44px;
-    margin-top: var(--space-2);
+    font-weight: 600;
+    color: var(--navy);
   }
 
-  .pricing__body {
-    margin-top: var(--space-3);
-    font-size: 16px;
-    line-height: 26px;
+  .pricing-strip__link:hover {
+    color: var(--ink);
   }
 
-  @media (max-width: 1119px) {
-    .approach__steps {
+  @media (max-width: 900px) {
+    .steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .step:not(:last-child)::after {
+      display: none;
+    }
   }
 
-  @media (max-width: 767px) {
-    .approach__steps {
+  @media (max-width: 560px) {
+    .steps {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
-      margin-top: var(--space-4);
+      gap: 0;
+      margin-top: var(--space-6);
     }
 
-    .astep {
-      display: flex;
-      gap: var(--space-4);
-      padding-top: 0;
-      border-top: 0;
+    .step {
+      flex-direction: row;
+      gap: 14px;
+      padding-bottom: 20px;
     }
 
-    .astep__num {
-      flex: none;
-      line-height: 22px;
+    .step:last-child {
+      padding-bottom: 0;
     }
 
-    .astep__title {
+    /* Vertical line from the bottom of each hexagon to the top of the next. */
+    .step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 44px;
+      bottom: 0;
+      width: 2px;
+      background: var(--step-line);
+    }
+
+    .step__hex {
+      width: 40px;
+      height: 44px;
+    }
+
+    .step__body {
+      gap: 2px;
+      padding-top: var(--space-2);
+    }
+
+    .step__title {
       margin-top: 0;
       font-family: var(--font-body);
       font-weight: 600;
@@ -144,35 +193,25 @@ import { approach, pricing } from '../../data/home';
       line-height: 22px;
     }
 
-    .astep__text {
-      margin-top: 2px;
+    .step__text {
       font-size: 14px;
       line-height: 22px;
       color: var(--text-strong-muted);
     }
+  }
 
-    .pricing {
+  @media (max-width: 767px) {
+    .pricing-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
       margin-top: var(--space-6);
-      padding: var(--space-4) var(--space-4);
+      padding: var(--space-4);
     }
 
-    .pricing__h3 {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 16px;
-      line-height: 22px;
-    }
-
-    .pricing__body {
-      margin-top: var(--space-2);
-      font-size: 14px;
-      line-height: 22px;
-    }
-
-    .approach__note {
-      margin-top: var(--space-6);
-      font-size: 14px;
-      line-height: 22px;
+    .pricing-strip__text {
+      font-size: 15px;
+      line-height: 24px;
     }
   }
 </style>

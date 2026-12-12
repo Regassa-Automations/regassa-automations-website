@@ -25,16 +25,13 @@ const desktopStrings = [
   home.selectedWork.intro,
   ...Object.values(home.selectedWork.cards).map((c) => c.summary ?? ''),
   home.problems.intro,
-  ...home.problems.items.flatMap((i) => [i.title, i.detail, ...i.links.map((l) => l.label)]),
-  ...home.services.items.flatMap((s) => [s.tag, s.title, s.description, ...s.addresses]),
-  home.industries.h2,
-  home.industries.intro,
-  ...home.industries.items.flatMap((i) => [i.size, i.title, i.detail, ...i.documents]),
-  'Examples: Quotes library, GridBloom',
+  ...home.problems.items.map((i) => i.title),
+  'See what I build ↓',
+  home.industries.text,
+  ...home.services.items.flatMap((s) => [s.title, s.homeLine, `Example: ${s.homeExample.label}`]),
   ...home.approach.steps.flatMap((s) => [s.title, s.text]),
-  home.approach.note,
-  home.pricing.h3,
-  home.pricing.body,
+  `${home.pricing.label} ${home.pricing.text}`,
+  'See full pricing →',
   home.reviews.h2,
   'See all five projects →',
   ...home.founder.body,
@@ -51,10 +48,12 @@ const mobileStrings = [
   home.hero.proofMobile,
   home.hero.figure.captionMobile,
   ...Object.values(home.selectedWork.cards).map((c) => c.summaryMobile ?? ''),
-  ...home.services.items.map((s) => s.descriptionMobile),
+  home.problems.intro,
+  ...home.problems.items.map((i) => i.title),
+  home.industries.text,
+  ...home.services.items.map((s) => s.homeLine),
   ...home.approach.steps.map((s) => s.textMobile),
-  home.approach.noteMobile,
-  home.pricing.bodyMobile,
+  `${home.pricing.label} ${home.pricing.text}`,
   home.founder.eyebrowMobile.toUpperCase(),
   home.founder.bodyMobile,
   home.founder.linkMobile,
@@ -62,19 +61,13 @@ const mobileStrings = [
   'Used only to reply to you. Privacy',
   'Client · Lead intake dashboards',
   'Client, verified Upwork review · Volunteer rosters',
-  'Sync · PR pipeline example',
-  'Documents · Price-list example',
 ];
 
 /** Desktop-only content that the phone design drops. */
 const droppedOnMobile = [
-  home.problems.intro,
-  home.problems.items[0]!.detail,
-  'Word reference example',
   home.hero.lede,
   home.selectedWork.intro,
-  home.pricing.body,
-  home.services.items[0]!.addresses[0]!,
+  home.approach.steps[0]!.text,
   home.inquiry.next[0]!,
 ];
 
@@ -101,7 +94,6 @@ test.describe('Home copy, desktop', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     for (const id of [
       'problems',
-      'industries',
       'services',
       'work',
       'approach',
@@ -121,7 +113,6 @@ test.describe('Home copy, desktop', () => {
     const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id));
     expect(ids).toEqual([
       'problems',
-      'industries',
       'services',
       'work',
       'approach',
@@ -132,17 +123,50 @@ test.describe('Home copy, desktop', () => {
     await expect(page.locator('#featured')).toHaveCount(0);
   });
 
-  test('who I work with: three industry cards, accounting first, proof link to the freight case study', async ({
+  test('lightened sections: headline-only problems, one-line who I work with, navy service cards, hex steps', async ({
     page,
   }) => {
     await page.goto('/');
-    const cards = page.locator('#industries .industry');
+    const problems = page.locator('#problems .problem');
+    await expect(problems).toHaveCount(4);
+    await expect(page.locator('#problems .problem a')).toHaveCount(0);
+    await expect(page.locator('#problems a:visible')).toHaveCount(1);
+    await expect(page.locator('#problems a:visible')).toHaveAttribute('href', '#services');
+
+    const industries = page.locator('section[aria-labelledby="industries-label"]');
+    await expect(industries).toHaveCount(1);
+    await expect(industries.locator('a')).toHaveCount(0);
+    await expect(page.locator('a[href*="/for/"]')).toHaveCount(0);
+
+    const cards = page.locator('#services .svc-card');
     await expect(cards).toHaveCount(3);
-    await expect(cards.first().locator('h3')).toHaveText(home.industries.items[0].title);
-    await expect(page.locator('#industries a.industries__proof')).toHaveAttribute(
-      'href',
-      home.industries.proofLink.href,
-    );
+    for (let i = 0; i < 3; i++) {
+      await expect(cards.nth(i).locator('a')).toHaveCount(1);
+      await expect(cards.nth(i).locator('a')).toHaveAttribute(
+        'href',
+        home.services.items[i]!.homeExample.href,
+      );
+      await expect(cards.nth(i).locator('svg[role="img"][aria-label]')).toHaveCount(1);
+    }
+    await expect(page.locator('#services')).not.toContainText(home.services.addressesLabel);
+    const markerIds = await page.locator('marker').evaluateAll((els) => els.map((e) => e.id));
+    expect(new Set(markerIds).size).toBe(markerIds.length);
+
+    await expect(page.locator('#approach .step svg[aria-hidden="true"]')).toHaveCount(4);
+    await expect(page.locator('#pricing a')).toHaveAttribute('href', '/services/#pricing');
+  });
+
+  test('section backgrounds alternate, with no two navy bands together', async ({ page }) => {
+    await page.goto('/');
+    const bgs = await page
+      .locator('main > section')
+      .evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+    const navy = 'rgb(30, 58, 138)';
+    for (let i = 1; i < bgs.length; i++) {
+      if (bgs[i] === navy) expect(bgs[i - 1]).not.toBe(navy);
+    }
+    expect(bgs[1]).toBe('rgb(238, 242, 253)');
+    expect(bgs[3]).toBe(navy);
   });
 
   test('selected work cards: three, one link each, GridBloom tagged independent', async ({

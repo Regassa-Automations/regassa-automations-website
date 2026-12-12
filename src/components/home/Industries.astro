@@ -1,0 +1,148 @@
+---
+/** Home "Who I work with" (#industries), after "Sound familiar?". Phone: detail lines dropped, short intro and proof link. */
+import SectionHeading from '../ui/SectionHeading.astro';
+import HexMarker from '../ui/HexMarker.astro';
+import Responsive from '../ui/Responsive.astro';
+import { industries } from '../../data/home';
+---
+
+<section id="industries" class="section section--home" aria-labelledby="industries-h">
+  <div class="container">
+    <SectionHeading id="industries-h" eyebrow={industries.eyebrow} focusTarget>
+      {industries.h2}
+    </SectionHeading>
+    <p class="industries__intro">
+      <Responsive text={industries.intro} textMobile={industries.introMobile} />
+    </p>
+    <ul class="industries__grid" role="list">
+      {industries.items.map((item) => (
+        <li class:list={['industry', `industry--${item.rule}`]}>
+          <p class="industry__size">{item.size}</p>
+          <h3 class="industry__title">{item.title}</h3>
+          <p class="industry__detail bp-desktop">{item.detail}</p>
+          <p class="industry__label">{industries.documentsLabel}</p>
+          <ul class="hex-list industry__list">
+            {item.documents.map((d) => (
+              <li>
+                <HexMarker />
+                {d}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+    <a class="arrow-link industries__proof" href={industries.proofLink.href}>
+      <Responsive text={industries.proofLink.label} textMobile={industries.proofLinkMobile} />
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .industries__intro {
+    max-width: 46em;
+    margin-top: var(--space-4);
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--text-muted);
+  }
+
+  .industries__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .industry {
+    padding-top: var(--space-8);
+    border-top: 3px solid var(--navy);
+  }
+
+  .industry--electric {
+    border-top-color: var(--electric);
+  }
+
+  .industry--accent {
+    border-top-color: var(--accent-text);
+  }
+
+  .industry__size {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-muted);
+  }
+
+  .industry__title {
+    margin-top: var(--space-1);
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .industry__detail {
+    margin-top: var(--space-3);
+  }
+
+  .industry__label {
+    margin-top: var(--space-6);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .industry__list {
+    margin-top: var(--space-3);
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .industries__proof {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: var(--space-8);
+  }
+
+  @media (max-width: 1119px) {
+    .industries__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .industries__intro {
+      font-size: 15px;
+      line-height: 24px;
+    }
+
+    .industries__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      margin-top: var(--space-6);
+    }
+
+    .industry {
+      padding-top: var(--space-6);
+    }
+
+    .industry__title {
+      font-size: 19px;
+      line-height: 26px;
+    }
+
+    .industry__label {
+      margin-top: var(--space-4);
+    }
+
+    .industries__proof {
+      margin-top: var(--space-6);
+    }
+  }
+</style>

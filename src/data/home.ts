@@ -164,6 +164,60 @@ export const problems = {
   ] satisfies Problem[],
 };
 
+export interface Industry {
+  title: string;
+  /** Firm size, shown small above the title. */
+  size: string;
+  detail: string;
+  /** Recurring documents named under the "Where I'd start" label. */
+  documents: string[];
+  rule: 'navy' | 'electric' | 'accent';
+}
+
+/** Home "Who I work with" (#industries). Added 2026-12-12 for the accounting, insurance and law outreach; pending Ayu's review. */
+export const industries = {
+  eyebrow: 'Who I work with',
+  h2: 'Small firms that run on recurring documents',
+  intro:
+    'I focus on accounting firms, independent insurance agencies and law firms with roughly 5 to 50 people. Each has documents that look much the same each cycle but are still built by hand. My past projects were in logistics, PR and nonprofit programs, and the pattern carries over.',
+  introMobile: 'Accounting firms, insurance agencies and law firms with roughly 5 to 50 people.',
+  documentsLabel: "Where I'd start",
+  proofLink: {
+    label: 'See the same pattern in a freight pricing project',
+    href: '/work/freight-rate-sheet-generator/',
+  },
+  proofLinkMobile: 'See a similar project',
+  items: [
+    {
+      title: 'Accounting, tax and bookkeeping firms',
+      size: 'About 5 to 50 staff',
+      detail:
+        "Each season brings the same letters, request lists and client packages, often rebuilt from last year's copy.",
+      documents: [
+        'Engagement letters and fee schedules',
+        'Client document request lists and monthly reports',
+      ],
+      rule: 'navy',
+    },
+    {
+      title: 'Independent insurance agencies',
+      size: 'Small and mid-sized agencies',
+      detail:
+        'Renewals come around every year, and the summary for each client is still pieced together from carrier quotes.',
+      documents: ['Renewal summaries and quote comparisons', 'Commission statement reconciliation'],
+      rule: 'electric',
+    },
+    {
+      title: 'Small and mid-sized law firms',
+      size: 'About 5 to 50 staff',
+      detail:
+        'Intake details get retyped into letters and forms, and client updates are written from scratch each time.',
+      documents: ['Engagement letters and intake forms', 'Matter status updates for clients'],
+      rule: 'accent',
+    },
+  ] satisfies Industry[],
+};
+
 export interface Service {
   title: string;
   /** Category name used on case-study tags, shown small above the title. */
